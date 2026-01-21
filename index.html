@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>DOM_con JS</title>
+    <style>
+        #titulo {
+            font-family: 'Maravillosa', cursive;
+            font-size: 36px;
+            color: #2E64FE; /* Azul metálico */
+        }
+        .img-1{
+            width: 450px;
+            height: 450px;
+            border: 5px solid red;
+            margin-bottom: 20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+
+    <style>
+        body {
+            background-color: rgba(255, 0, 0, 0.5); /* Fondo rojo con 50% de transparencia */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="35" font-size="24" fill="rgba(255, 255, 255, 0.5)">❤️</text></svg>'); /* Corazón SVG con 50% de transparencia */
+            background-repeat: repeat;
+            background-size: 50px;
+        }
+
+        h1 {
+            color: white; /* Texto blanco para mayor contraste */
+        }
+    </style>
+</head>
+
+<body onclick="PlayAudio()">
+    <!--La siguiente división centra la cabecera, imágenes y botones-->
+    <div class="container">
+        <h1 id="titulo">NO SABES CUANTO <br/> PIENSO EN TI => </h1>
+        <img src="imagenes/img0.jpg" class="img-1" alt="">
+        <div class="button-container">
+            <button id='Boton_atras' onclick="Anterior()" style="display: inline;">Back</button>
+            <button id='Boton_siguiente' onclick="Siguiente()" style="display: inline;">Next</button>
+        </div>
+    </div>
+    
+    <audio id="Musica_love" src="musica/Musica_como_2.mp3" type="audio/mpeg"></audio> <!--src: Source-->
+
+
+    <br/><br/> <!--Doble salto de línea.-->
+    <script>
+        let nameContenido=[document.getElementById('titulo').innerHTML,'Siempre te quedaste, <br/>y nunca me dejaste 😌...','A pesar de haber tenido pocas aventuras,<br/> estoy seguro que tenemos algo que recordar.💚🏞️💙','A pesar de que el tiempo pase muy rápido 🕜...🕞,<br/> solo sé que a tu lado me quiero quedar.🌚','Por eso, y muchas cosas más, <br/>solo quiero decirte👉👈','=> Gracias por formar parte de <br/>mi vida❤️‍🔥'];
+        let contador=0;
+        titulo_actual=document.getElementById('titulo').innerHTML;
+        // 1° Cambiar de contenido en HTML
+        let imgElement = document.querySelector('.img-1'); //Crear un objeto para cambiar la imagen
+        let b_sgte = document.getElementById('Boton_siguiente'), b_ats = document.getElementById('Boton_atras');
+        
+        function PlayAudio(){
+            document.getElementById("Musica_love").play();
+        }
+
+        function Siguiente(){
+            contador+=1;
+            // if(contador>nameContenido.length-1){
+            //     b_sgte.style="display: none;";
+            //     contador=nameContenido.length-1;
+            // }
+            if(contador<nameContenido.length){
+                b_ats.style="display: inline;";
+                b_sgte.style="display: inline;";
+                imgElement.src=`imagenes/img${contador}.jpg`;
+                document.getElementById('titulo').innerHTML=nameContenido[contador];
+            }
+            else{
+                b_sgte.style="display: none;";
+            }
+        }
+        function Anterior(){
+            console.log(contador)
+            contador-=1;
+            // if(contador<0){
+            //     b_ats.style="display: none;";
+            //     contador=0;
+            // }
+            if(contador>-1){
+                b_ats.style="display: inline;";
+                b_sgte.style="display: inline;";
+                imgElement.src=`imagenes/img${contador}.jpg`;
+                document.getElementById('titulo').innerHTML=nameContenido[contador];
+            }
+            else{
+                b_ats.style="display: none;";
+            }
+        }
+    </script>
+</body>
+</html>
